@@ -1,0 +1,24 @@
+import unittest
+
+from lsm_tree_engine import lsm_tree
+
+
+class TestLSMTree(unittest.TestCase):
+    def test_basic_operations(self):
+        lsm_tree_instance = lsm_tree.LSMTree()
+        lsm_tree_instance.put('key1', 'value1')
+        self.assertEqual(lsm_tree_instance.get('key1'), 'value1')
+        lsm_tree_instance.delete('key1')
+        self.assertIsNone(lsm_tree_instance.get('key1'))
+
+    def test_batch_operations(self):
+        lsm_tree_instance = lsm_tree.LSMTree()
+        lsm_tree_instance.put_batch([('key1', 'value1'), ('key2', 'value2')])
+        self.assertEqual(lsm_tree_instance.get('key1'), 'value1')
+        self.assertEqual(lsm_tree_instance.get('key2'), 'value2')
+        lsm_tree_instance.delete_batch(['key1', 'key2'])
+        self.assertIsNone(lsm_tree_instance.get('key1'))
+        self.assertIsNone(lsm_tree_instance.get('key2'))
+
+if __name__ == '__main__':
+    unittest.main()
